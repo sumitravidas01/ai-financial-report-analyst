@@ -6,8 +6,6 @@ from pydantic import BaseModel
 from dotenv import load_dotenv
 from openai import OpenAI
 
-
-# ENVIRONMENT
 load_dotenv()
 
 client = OpenAI(
@@ -19,7 +17,6 @@ MODEL = os.getenv("OPENAI_MODEL", "gpt-5.5")
 app = FastAPI(title="AI Financial Report Analyst")
 
 
-# DATABASE
 def get_db():
 
     return sqlite3.connect("financial.db")
@@ -46,14 +43,12 @@ def create_database():
 create_database()
 
 
-# REQUEST MODEL
 class ReportRequest(BaseModel):
 
     company: str
     report: str
 
 
-# SAVE ANALYSIS
 def save_report(company, report, analysis):
 
     conn = get_db()
@@ -69,7 +64,6 @@ def save_report(company, report, analysis):
     conn.close()
 
 
-# FINANCIAL ANALYSIS
 @app.post("/analyze")
 def analyze_report(request: ReportRequest):
 
@@ -146,7 +140,6 @@ def analyze_report(request: ReportRequest):
         )
 
 
-# VIEW PREVIOUS REPORTS
 @app.get("/reports")
 def get_reports():
 
@@ -168,8 +161,6 @@ def get_reports():
         "reports": reports
     }
 
-
-# VIEW SINGLE REPORT
 @app.get("/reports/{report_id}")
 def get_report(report_id: int):
 
@@ -199,8 +190,6 @@ def get_report(report_id: int):
         "analysis": report[3]
     }
 
-
-# HOME
 @app.get("/")
 def home():
 
